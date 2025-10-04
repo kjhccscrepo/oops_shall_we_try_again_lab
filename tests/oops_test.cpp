@@ -5,6 +5,20 @@
 
 #include "../src/oops.hpp"
 
-TEST_CASE( "it works" ) {
-    REQUIRE( oops() == "You can delete this function and put your code in this file!" );
+inputValidator enterNumN1P1 (-1, 1, "Please enter an int between -1 and 1.\n");
+
+TEST_CASE( "The number 0 is valid" ) {
+    REQUIRE( enterNumN1P1.inBounds("0") == true );
+}
+TEST_CASE( "The number 1 is valid" ) {
+    REQUIRE( enterNumN1P1.inBounds("1") == true );
+}
+TEST_CASE( "The number -1 is valid" ) {
+    REQUIRE( enterNumN1P1.inBounds("-1") == true );
+}
+TEST_CASE( "The number 2 is NOT valid" ) {
+    REQUIRE( enterNumN1P1.inBounds("2") == false );
+}
+TEST_CASE( "The number -2 is NOT valid" ) {
+    REQUIRE( enterNumN1P1.inBounds("-2") == false );
 }
